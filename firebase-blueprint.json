@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "FavoriteMovie": {
+      "title": "Favorite Movie",
+      "description": "A movie saved by the user",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "integer" },
+        "title": { "type": "string" },
+        "posterPath": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" }
+      },
+      "required": ["movieId", "userId"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "users/{userId}/favorites/{movieId}": {
+      "schema": "FavoriteMovie",
+      "description": "User's favorite movies"
+    }
+  }
+}

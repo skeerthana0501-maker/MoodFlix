@@ -1,0 +1,6 @@
+{
+  "name": "MoodFlix",
+  "description": "A mood-based movie recommendation app that suggests the perfect film for your current emotional state.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

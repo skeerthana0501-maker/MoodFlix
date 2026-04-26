@@ -1,0 +1,38 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[#050505] text-white antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .editorial-title {
+    @apply font-display uppercase leading-[0.85] tracking-[-0.04em];
+    font-size: clamp(4rem, 12vw, 140px);
+  }
+
+  .serif-accent {
+    @apply font-serif italic;
+  }
+
+  .glass-card {
+    @apply bg-white/5 border border-white/10 backdrop-blur-md;
+  }
+
+  .poster-shadow {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .rail-text {
+    writing-mode: vertical-rl;
+    @apply text-[10px] uppercase tracking-[0.3em] font-semibold;
+  }
+}
